@@ -1,0 +1,40 @@
+spring:
+  cloud:
+    service-registry:
+      auto-registration:
+        enabled: false
+    nacos:
+      discovery:
+        enabled: false
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://127.0.0.1:*"
+              - "http://localhost:*"
+              - "https://*.ngrok-free.app"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            exposedHeaders:
+              - "X-Trace-Id"
+            allowCredentials: true
+
+SALES_AUTH_SERVICE_URI: http://127.0.0.1:8101
+SALES_ORG_SERVICE_URI: http://127.0.0.1:8102
+SALES_TARGET_SERVICE_URI: http://127.0.0.1:8103
+SALES_PROCESS_SERVICE_URI: http://127.0.0.1:8104
+SALES_EVALUATION_SERVICE_URI: http://127.0.0.1:8105
+SALES_DASHBOARD_SERVICE_URI: http://127.0.0.1:8106
+SALES_MESSAGE_SERVICE_URI: http://127.0.0.1:8107
+SALES_FILE_SERVICE_URI: http://127.0.0.1:8108
+SALES_SYSTEM_SERVICE_URI: http://127.0.0.1:8109
+SALES_AI_SERVICE_URI: http://127.0.0.1:8110
+SALES_WORKFLOW_SERVICE_URI: http://127.0.0.1:8111

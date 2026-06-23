@@ -1,0 +1,30 @@
+{
+  "name": "sales-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:h5": "cross-env UNI_CLI_CONTEXT=. UNI_INPUT_DIR=. vue-cli-service uni-serve --mode development",
+    "build:h5": "UNI_CLI_CONTEXT=. UNI_INPUT_DIR=. vue-cli-service uni-build"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "2.0.2-5000720260410001",
+    "axios": "^1.7.9",
+    "echarts": "^5.5.1",
+    "vue": "^2.7.16",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "@dcloudio/uni-cli-i18n": "2.0.2-5000720260410001",
+    "@dcloudio/uni-cli-shared": "2.0.2-5000720260410001",
+    "@dcloudio/uni-h5": "2.0.2-5000720260410001",
+    "@dcloudio/uni-i18n": "2.0.2-5000720260410001",
+    "@dcloudio/uni-migration": "2.0.2-5000720260410001",
+    "@dcloudio/uni-template-compiler": "2.0.2-5000720260410001",
+    "@dcloudio/vue-cli-plugin-uni": "2.0.2-5000720260410001",
+    "@dcloudio/webpack-uni-pages-loader": "2.0.2-5000720260410001",
+    "@vue/cli-plugin-babel": "5.0.9",
+    "@vue/cli-service": "5.0.9",
+    "cross-env": "^5.2.1",
+    "vue-template-compiler": "2.7.16"
+  }
+}

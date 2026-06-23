@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XJ-SPM 桌面客户端</title>
+    <style>
+      :root {
+        font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+        color: #1f2937;
+        background: #f5f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+      }
+
+      main {
+        width: min(640px, calc(100vw - 48px));
+        padding: 34px;
+        border: 1px solid #dde5ef;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 18px 48px rgba(31, 41, 55, 0.10);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 28px;
+      }
+
+      p {
+        margin: 0;
+        color: #667085;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      code {
+        color: #1d4ed8;
+        font-family: Menlo, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>XJ-SPM 销售过程管理</h1>
+      <p>桌面客户端已启动，但暂时无法连接 PC Web 管理端。请确认 <code>SALES_ADMIN_URL</code> 指向的管理端地址可访问，然后使用应用菜单重新加载。</p>
+    </main>
+  </body>
+</html>

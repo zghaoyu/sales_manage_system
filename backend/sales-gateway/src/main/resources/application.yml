@@ -1,0 +1,640 @@
+server:
+  port: 8080
+  max-http-request-header-size: 64KB
+spring:
+  application:
+    name: sales-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns:
+              - "http://127.0.0.1:*"
+              - "http://localhost:*"
+              - "https://*.ngrok-free.app"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            exposedHeaders:
+              - "X-Trace-Id"
+            allowCredentials: true
+      routes:
+        - id: sales-auth-service
+          uri: ${SALES_AUTH_SERVICE_URI:lb://sales-auth-service}
+          predicates:
+            - Path=/api/v1/auth/**
+        - id: sales-workflow-service
+          uri: ${SALES_WORKFLOW_SERVICE_URI:lb://sales-workflow-service}
+          predicates:
+            - Path=/api/v1/workflow/**,/api/v1/approval/**,/api/v1/approval-flow/**
+        - id: sales-org-service
+          uri: ${SALES_ORG_SERVICE_URI:lb://sales-org-service}
+          predicates:
+            - Path=/api/v1/org/**
+        - id: sales-target-service
+          uri: ${SALES_TARGET_SERVICE_URI:lb://sales-target-service}
+          predicates:
+            - Path=/api/v1/target/**,/api/v1/indicator/**
+        - id: sales-process-service
+          uri: ${SALES_PROCESS_SERVICE_URI:lb://sales-process-service}
+          predicates:
+            - Path=/api/v1/work-plan/**,/api/v1/work-result/**,/api/v1/daily-report/**,/api/v1/weekly-report/**,/api/v1/monthly-report/**,/api/v1/sfa/**
+        - id: sales-evaluation-service
+          uri: ${SALES_EVALUATION_SERVICE_URI:lb://sales-evaluation-service}
+          predicates:
+            - Path=/api/v1/evaluation/**,/api/v1/score/**,/api/v1/points/**
+        - id: sales-dashboard-service
+          uri: ${SALES_DASHBOARD_SERVICE_URI:lb://sales-dashboard-service}
+          predicates:
+            - Path=/api/v1/dashboard/**,/api/v1/ranking/**,/api/v1/sales-director/**,/api/v1/office-manager/**,/api/v1/division-director/**,/api/v1/mobile/division/**,/api/v1/sales-management/**,/api/v1/marketing/**,/api/v1/chairman/**
+        - id: sales-message-service
+          uri: ${SALES_MESSAGE_SERVICE_URI:lb://sales-message-service}
+          predicates:
+            - Path=/api/v1/message/**,/api/v1/integration/feishu/**,/api/v1/feishu/**
+        - id: sales-file-service
+          uri: ${SALES_FILE_SERVICE_URI:lb://sales-file-service}
+          predicates:
+            - Path=/api/v1/file/**
+        - id: sales-system-service
+          uri: ${SALES_SYSTEM_SERVICE_URI:lb://sales-system-service}
+          predicates:
+            - Path=/api/v1/system/**,/api/v1/menu/**,/api/v1/button/**,/api/v1/role/**,/api/v1/api-permission/**,/api/v1/dict/**,/api/v1/dict-item/**,/api/v1/config/**,/api/v1/log/**
+        - id: sales-ai-service
+          uri: ${SALES_AI_SERVICE_URI:lb://sales-ai-service}
+          predicates:
+            - Path=/api/v1/ai/**,/api/v1/ai-ceo/**,/api/v1/ppt-generation/**
+        - id: sales-auth-service-docs
+          uri: ${SALES_AUTH_SERVICE_URI:lb://sales-auth-service}
+          predicates:
+            - Path=/v3/api-docs/auth
+          filters:
+            - RewritePath=/v3/api-docs/auth, /v3/api-docs
+        - id: sales-org-service-docs
+          uri: ${SALES_ORG_SERVICE_URI:lb://sales-org-service}
+          predicates:
+            - Path=/v3/api-docs/org
+          filters:
+            - RewritePath=/v3/api-docs/org, /v3/api-docs
+        - id: sales-target-service-docs
+          uri: ${SALES_TARGET_SERVICE_URI:lb://sales-target-service}
+          predicates:
+            - Path=/v3/api-docs/target
+          filters:
+            - RewritePath=/v3/api-docs/target, /v3/api-docs
+        - id: sales-workflow-service-docs
+          uri: ${SALES_WORKFLOW_SERVICE_URI:lb://sales-workflow-service}
+          predicates:
+            - Path=/v3/api-docs/workflow
+          filters:
+            - RewritePath=/v3/api-docs/workflow, /v3/api-docs
+        - id: sales-message-service-docs
+          uri: ${SALES_MESSAGE_SERVICE_URI:lb://sales-message-service}
+          predicates:
+            - Path=/v3/api-docs/message
+          filters:
+            - RewritePath=/v3/api-docs/message, /v3/api-docs
+        - id: sales-ai-service-docs
+          uri: ${SALES_AI_SERVICE_URI:lb://sales-ai-service}
+          predicates:
+            - Path=/v3/api-docs/ai
+          filters:
+            - RewritePath=/v3/api-docs/ai, /v3/api-docs
+
+gateway:
+  auth:
+    whitelist:
+      - /doc.html
+      - /swagger-ui/**
+      - /swagger-ui.html
+      - /webjars/**
+      - /v3/api-docs/**
+      - /api/v1/auth/feishu/login
+      - /api/v1/auth/feishu/callback
+      - /api/v1/auth/sfa/token-exchange
+      - /api/v1/auth/sms/**
+      - /api/v1/auth/refresh-token
+    permission-rules:
+      - method: GET
+        path: /api/v1/auth/current-user
+        permission-code: api:auth:current-user
+      - method: GET
+        path: /api/v1/auth/permission-summary
+        permission-code: api:auth:permission-summary
+      - method: POST
+        path: /api/v1/auth/logout
+        permission-code: api:auth:logout
+      - method: POST
+        path: /api/v1/auth/sfa/token-exchange
+        permission-code: api:auth:sfa-token-exchange
+      - method: GET
+        path: /api/v1/ai/tools
+        permission-code: api:ai:tool-list
+      - method: POST
+        path: /api/v1/ai/tools/invoke
+        permission-code: api:ai:tool-invoke
+      - method: POST
+        path: /api/v1/ai/rag/search
+        permission-code: api:ai:rag-search
+      - method: POST
+        path: /api/v1/ai/nl2sql/query
+        permission-code: api:ai:nl2sql-query
+      - method: GET
+        path: /api/v1/ai/audit/list
+        permission-code: api:ai:audit-list
+      - method: GET
+        path: /api/v1/ai/chairman/overview
+        permission-code: api:ai:chairman-overview
+      - method: POST
+        path: /api/v1/ppt-generation/create
+        permission-code: api:ppt-generation:create
+      - method: GET
+        path: /api/v1/ppt-generation/list
+        permission-code: api:ppt-generation:list
+      - method: GET
+        path: /api/v1/ppt-generation/preview/*
+        permission-code: api:ppt-generation:preview
+      - method: GET
+        path: /api/v1/ppt-generation/download/*
+        permission-code: api:ppt-generation:download
+      - method: GET
+        path: /api/v1/ppt-generation/*
+        permission-code: api:ppt-generation:detail
+      - method: GET
+        path: /api/v1/org/users/current
+        permission-code: api:org:user-current
+      - method: GET
+        path: /api/v1/org/users
+        permission-code: api:org:user-list
+      - method: GET
+        path: /api/v1/org/users/*
+        permission-code: api:org:user-detail
+      - method: GET
+        path: /api/v1/org/depts/tree
+        permission-code: api:org:dept-tree
+      - method: GET
+        path: /api/v1/org/depts/children
+        permission-code: api:org:dept-children
+      - method: GET
+        path: /api/v1/org/roles
+        permission-code: api:org:role-list
+      - method: GET
+        path: /api/v1/division-director/h5-dashboard
+        permission-code: api:division-director:h5-dashboard
+      - method: GET
+        path: /api/v1/division-director/office-ranking
+        permission-code: api:division-director:office-ranking
+      - method: GET
+        path: /api/v1/org/feishu/config-status
+        permission-code: api:org:feishu-config-status
+      - method: POST
+        path: /api/v1/org/feishu/sync-from-openapi
+        permission-code: api:org:feishu-sync-from-openapi
+      - method: GET
+        path: /api/v1/role/user-data-scope/*
+        permission-code: api:system:user-data-scope
+      - method: POST
+        path: /api/v1/role/assign-user-data-scope
+        permission-code: api:system:assign-user-data-scope
+      - method: GET
+        path: /api/v1/indicator/category/tree
+        permission-code: api:indicator:category-tree
+      - method: GET
+        path: /api/v1/indicator/list
+        permission-code: api:indicator:list
+      - method: POST
+        path: /api/v1/indicator/create
+        permission-code: api:indicator:create
+      - method: PUT
+        path: /api/v1/indicator/update
+        permission-code: api:indicator:update
+      - method: PUT
+        path: /api/v1/indicator/disable/*
+        permission-code: api:indicator:disable
+      - method: DELETE
+        path: /api/v1/indicator/*
+        permission-code: api:indicator:delete
+      - method: GET
+        path: /api/v1/target/indicator-categories
+        permission-code: api:target:indicator-category-tree
+      - method: GET
+        path: /api/v1/target/indicators
+        permission-code: api:target:indicator-list
+      - method: GET
+        path: /api/v1/target/indicators/*
+        permission-code: api:target:indicator-detail
+      - method: GET
+        path: /api/v1/target/periods
+        permission-code: api:target:period-list
+      - method: GET
+        path: /api/v1/target/monthly
+        permission-code: api:target:monthly-list
+      - method: GET
+        path: /api/v1/target/monthly/list
+        permission-code: api:target:monthly-list-compat
+      - method: GET
+        path: /api/v1/target/monthly/my
+        permission-code: api:target:monthly-my
+      - method: GET
+        path: /api/v1/target/monthly/template
+        permission-code: api:target:monthly-template
+      - method: GET
+        path: /api/v1/target/monthly/*
+        permission-code: api:target:monthly-detail
+      - method: POST
+        path: /api/v1/target/monthly/create
+        permission-code: api:target:monthly-create
+      - method: PUT
+        path: /api/v1/target/monthly/update
+        permission-code: api:target:monthly-update
+      - method: POST
+        path: /api/v1/target/monthly/import
+        permission-code: api:target:monthly-import
+      - method: POST
+        path: /api/v1/target/monthly/refresh-rate
+        permission-code: api:target:monthly-refresh-rate
+      - method: POST
+        path: /api/v1/target/adjustment/apply
+        permission-code: api:target:adjustment-apply
+      - method: POST
+        path: /api/v1/target/adjustment/approve
+        permission-code: api:target:adjustment-approve
+      - method: GET
+        path: /api/v1/work-plan/my-list
+        permission-code: api:process:work-plan-my-list
+      - method: GET
+        path: /api/v1/work-plan/detail/*
+        permission-code: api:process:work-plan-detail
+      - method: GET
+        path: /api/v1/work-plan/pending-approve
+        permission-code: api:process:work-plan-pending-approve
+      - method: GET
+        path: /api/v1/work-plan/*
+        permission-code: api:process:work-plan-detail
+      - method: POST
+        path: /api/v1/work-plan/approve
+        permission-code: api:process:work-plan-approve
+      - method: POST
+        path: /api/v1/work-plan/save
+        permission-code: api:process:work-plan-save
+      - method: POST
+        path: /api/v1/work-plan/create
+        permission-code: api:process:work-plan-create
+      - method: POST
+        path: /api/v1/work-plan/submit/*
+        permission-code: api:process:work-plan-submit
+      - method: PUT
+        path: /api/v1/work-plan/update
+        permission-code: api:process:work-plan-update
+      - method: DELETE
+        path: /api/v1/work-plan/delete/*
+        permission-code: api:process:work-plan-delete
+      - method: POST
+        path: /api/v1/work-plan/change/apply
+        permission-code: api:process:work-plan-change-apply
+      - method: POST
+        path: /api/v1/work-plan/change/approve
+        permission-code: api:process:work-plan-change-approve
+      - method: GET
+        path: /api/v1/work-plan/change/my-list
+        permission-code: api:process:work-plan-change-my-list
+      - method: GET
+        path: /api/v1/work-plan/change/pending-approve
+        permission-code: api:process:work-plan-change-pending-approve
+      - method: GET
+        path: /api/v1/work-result/my-list
+        permission-code: api:process:work-result-my-list
+      - method: GET
+        path: /api/v1/work-result/detail/*
+        permission-code: api:process:work-result-detail
+      - method: GET
+        path: /api/v1/work-result/pending-audit
+        permission-code: api:process:work-result-pending-audit
+      - method: GET
+        path: /api/v1/work-result/*
+        permission-code: api:process:work-result-detail
+      - method: POST
+        path: /api/v1/work-result/audit
+        permission-code: api:process:work-result-audit
+      - method: POST
+        path: /api/v1/work-result/save
+        permission-code: api:process:work-result-save
+      - method: POST
+        path: /api/v1/work-result/create
+        permission-code: api:process:work-result-create
+      - method: POST
+        path: /api/v1/work-result/submit/*
+        permission-code: api:process:work-result-submit
+      - method: DELETE
+        path: /api/v1/work-result/delete/*
+        permission-code: api:process:work-result-delete
+      - method: GET
+        path: /api/v1/daily-report/my-list
+        permission-code: api:process:daily-report-my-list
+      - method: POST
+        path: /api/v1/daily-report/save
+        permission-code: api:process:daily-report-save
+      - method: DELETE
+        path: /api/v1/daily-report/delete/*
+        permission-code: api:process:daily-report-delete
+      - method: GET
+        path: /api/v1/weekly-report/my-list
+        permission-code: api:process:weekly-report-my-list
+      - method: POST
+        path: /api/v1/weekly-report/save
+        permission-code: api:process:weekly-report-save
+      - method: GET
+        path: /api/v1/sfa/customers
+        permission-code: api:sfa:customer-list
+      - method: GET
+        path: /api/v1/sfa/stores
+        permission-code: api:sfa:store-list
+      - method: GET
+        path: /api/v1/sfa/visits
+        permission-code: api:sfa:visit-list
+      - method: GET
+        path: /api/v1/sfa/sales
+        permission-code: api:sfa:sales-list
+      - method: POST
+        path: /api/v1/sfa/customers/sync
+        permission-code: api:sfa:customer-sync
+      - method: POST
+        path: /api/v1/sfa/visits/sync
+        permission-code: api:sfa:visit-sync
+      - method: GET
+        path: /api/v1/evaluation/my-list
+        permission-code: api:evaluation:my-list
+      - method: POST
+        path: /api/v1/evaluation/create
+        permission-code: api:evaluation:create
+      - method: GET
+        path: /api/v1/score/my
+        permission-code: api:evaluation:score-my
+      - method: GET
+        path: /api/v1/score/my-week-score
+        permission-code: api:evaluation:score-my-week-score
+      - method: GET
+        path: /api/v1/score-rule/list
+        permission-code: api:evaluation:score-rule-list
+      - method: POST
+        path: /api/v1/score/submit
+        permission-code: api:evaluation:score-submit
+      - method: POST
+        path: /api/v1/score/week/create
+        permission-code: api:evaluation:score-week-create
+      - method: GET
+        path: /api/v1/points/**
+        permission-code: api:points:query
+      - method: POST
+        path: /api/v1/points/**
+        permission-code: api:points:write
+      - method: GET
+        path: /api/v1/sales-director/dashboard
+        permission-code: api:dashboard:sales-director
+      - method: GET
+        path: /api/v1/office-manager/dashboard
+        permission-code: api:dashboard:office-manager
+      - method: GET
+        path: /api/v1/office-manager/team-members
+        permission-code: api:dashboard:office-manager-team-members
+      - method: GET
+        path: /api/v1/office-manager/member-profile/*
+        permission-code: api:dashboard:office-manager-member-profile
+      - method: GET
+        path: /api/v1/office-manager/target-summary
+        permission-code: api:dashboard:office-manager-target-summary
+      - method: GET
+        path: /api/v1/office-manager/project-summary
+        permission-code: api:dashboard:office-manager-project-summary
+      - method: GET
+        path: /api/v1/office-manager/risk-members
+        permission-code: api:dashboard:office-manager-risk-members
+      - method: GET
+        path: /api/v1/office-manager/team-ranking
+        permission-code: api:office-manager:team-ranking
+      - method: GET
+        path: /api/v1/mobile/division/current-profile
+        permission-code: api:mobile-division:current-profile
+      - method: GET
+        path: /api/v1/mobile/division/data-scope
+        permission-code: api:mobile-division:data-scope
+      - method: GET
+        path: /api/v1/mobile/division/entry-config
+        permission-code: api:mobile-division:entry-config
+      - method: GET
+        path: /api/v1/mobile/division/offices
+        permission-code: api:mobile-division:offices
+      - method: GET
+        path: /api/v1/mobile/division/managers
+        permission-code: api:mobile-division:managers
+      - method: GET
+        path: /api/v1/mobile/division/sales-directors
+        permission-code: api:mobile-division:sales-directors
+      - method: GET
+        path: /api/v1/mobile/division/daily-reports
+        permission-code: api:mobile-division:daily-reports
+      - method: GET
+        path: /api/v1/mobile/division/weekly-reports
+        permission-code: api:mobile-division:weekly-reports
+      - method: GET
+        path: /api/v1/marketing/dashboard
+        permission-code: api:marketing:dashboard
+      - method: GET
+        path: /api/v1/ranking/snapshot/list
+        permission-code: api:ranking:snapshot-list
+      - method: GET
+        path: /api/v1/ranking/**
+        permission-code: api:ranking:query
+      - method: POST
+        path: /api/v1/ranking/snapshot/refresh
+        permission-code: api:ranking:snapshot-refresh
+      - method: GET
+        path: /api/v1/sales-management/ranking
+        permission-code: api:sales-management:ranking
+      - method: GET
+        path: /api/v1/message/list
+        permission-code: api:message:list
+      - method: GET
+        path: /api/v1/message/unread-count
+        permission-code: api:message:unread-count
+      - method: POST
+        path: /api/v1/integration/feishu/message-card/send
+        permission-code: api:integration-feishu:message-card-send
+      - method: GET
+        path: /api/v1/menu/tree
+        permission-code: api:system:menu-tree
+      - method: GET
+        path: /api/v1/menu/current
+        permission-code: api:system:menu-current
+      - method: POST
+        path: /api/v1/menu/save
+        permission-code: api:system:menu-save
+      - method: DELETE
+        path: /api/v1/menu/delete/*
+        permission-code: api:system:menu-delete
+      - method: GET
+        path: /api/v1/api-permission/list
+        permission-code: api:system:api-permission-list
+      - method: POST
+        path: /api/v1/api-permission/save
+        permission-code: api:system:api-permission-save
+      - method: DELETE
+        path: /api/v1/api-permission/delete/*
+        permission-code: api:system:api-permission-delete
+      - method: POST
+        path: /api/v1/role/save
+        permission-code: api:system:role-save
+      - method: DELETE
+        path: /api/v1/role/delete/*
+        permission-code: api:system:role-delete
+      - method: GET
+        path: /api/v1/role/*/menus
+        permission-code: api:system:role-menus
+      - method: POST
+        path: /api/v1/role/assign-menus
+        permission-code: api:system:role-assign-menus
+      - method: GET
+        path: /api/v1/role/*/apis
+        permission-code: api:system:role-apis
+      - method: POST
+        path: /api/v1/role/assign-apis
+        permission-code: api:system:role-assign-apis
+      - method: GET
+        path: /api/v1/button/list
+        permission-code: api:system:button-list
+      - method: POST
+        path: /api/v1/button/save
+        permission-code: api:system:button-save
+      - method: DELETE
+        path: /api/v1/button/delete/*
+        permission-code: api:system:button-delete
+      - method: GET
+        path: /api/v1/role/*/buttons
+        permission-code: api:system:role-buttons
+      - method: POST
+        path: /api/v1/role/assign-buttons
+        permission-code: api:system:role-assign-buttons
+      - method: GET
+        path: /api/v1/button/api-mappings
+        permission-code: api:system:button-list
+      - method: POST
+        path: /api/v1/button/batch-init
+        permission-code: api:system:button-batch-init
+      - method: POST
+        path: /api/v1/role/assign-data-scope
+        permission-code: api:system:role-assign-data-scope
+      - method: POST
+        path: /api/v1/role/assign-user-roles
+        permission-code: api:system:assign-user-roles
+      - method: GET
+        path: /api/v1/system/data-scope/role/*
+        permission-code: api:system:data-scope-role-get
+      - method: POST
+        path: /api/v1/system/data-scope/role
+        permission-code: api:system:data-scope-role-create
+      - method: PUT
+        path: /api/v1/system/data-scope/role/*
+        permission-code: api:system:data-scope-role-update
+      - method: DELETE
+        path: /api/v1/system/data-scope/role/*
+        permission-code: api:system:data-scope-role-delete
+      - method: GET
+        path: /api/v1/system/data-scope/user/*
+        permission-code: api:system:data-scope-user-get
+      - method: POST
+        path: /api/v1/system/data-scope/user
+        permission-code: api:system:data-scope-user-create
+      - method: PUT
+        path: /api/v1/system/data-scope/user/*
+        permission-code: api:system:data-scope-user-update
+      - method: DELETE
+        path: /api/v1/system/data-scope/user/*
+        permission-code: api:system:data-scope-user-delete
+      - method: GET
+        path: /api/v1/system/data-scope/current
+        permission-code: api:system:data-scope-current
+      - method: GET
+        path: /api/v1/system/data-scope/visible-depts
+        permission-code: api:system:data-scope-visible-depts
+      - method: GET
+        path: /api/v1/system/data-scope/visible-users
+        permission-code: api:system:data-scope-visible-users
+      - method: GET
+        path: /api/v1/system/org/tree
+        permission-code: api:system:org-tree
+      - method: GET
+        path: /api/v1/system/org/users
+        permission-code: api:system:org-users
+      - method: POST
+        path: /api/v1/system/org/sync-feishu
+        permission-code: api:system:org-sync-feishu
+      - method: GET
+        path: /api/v1/system/org/sync-task/*
+        permission-code: api:system:org-sync-task
+      - method: GET
+        path: /api/v1/config/list
+        permission-code: api:system:config-list
+      - method: GET
+        path: /api/v1/config/by-key
+        permission-code: api:system:config-by-key
+      - method: POST
+        path: /api/v1/config/save
+        permission-code: api:system:config-save
+      - method: DELETE
+        path: /api/v1/config/delete/*
+        permission-code: api:system:config-delete
+      - method: GET
+        path: /api/v1/dict/list
+        permission-code: api:system:dict-list
+      - method: POST
+        path: /api/v1/dict-item/save
+        permission-code: api:system:dict-item-save
+      - method: DELETE
+        path: /api/v1/dict-item/delete/*
+        permission-code: api:system:dict-item-delete
+      - method: GET
+        path: /api/v1/approval-flow/config/list
+        permission-code: api:approval-flow:config-list
+      - method: GET
+        path: /api/v1/approval/task/my-pending
+        permission-code: api:approval:task-my-pending
+      - method: GET
+        path: /api/v1/approval/task/my-done
+        permission-code: api:approval:task-my-done
+      - method: GET
+        path: /api/v1/integration/feishu/message-record/list
+        permission-code: api:integration-feishu:message-record-list
+      - method: GET
+        path: /api/v1/feishu/wiki-sync-log/list
+        permission-code: api:feishu:wiki-sync-log-list
+
+auth:
+  jwt-secret: ${AUTH_JWT_SECRET:}
+
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_API_DOCS_ENABLED:true}
+  swagger-ui:
+    enabled: ${SPRINGDOC_SWAGGER_UI_ENABLED:true}
+    urls:
+      - name: 认证登录
+        url: /v3/api-docs/auth
+      - name: 组织用户
+        url: /v3/api-docs/org
+      - name: 指标库与目标管理
+        url: /v3/api-docs/target
+      - name: 审批流
+        url: /v3/api-docs/workflow
+      - name: 飞书消息
+        url: /v3/api-docs/message
+      - name: AI智能分析
+        url: /v3/api-docs/ai

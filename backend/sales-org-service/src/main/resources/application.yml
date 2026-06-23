@@ -1,0 +1,38 @@
+server:
+  port: 8102
+  max-http-request-header-size: 64KB
+
+spring:
+  application:
+    name: sales-org-service
+  datasource:
+    url: ${SALES_DB_URL:jdbc:mysql://127.0.0.1:13306/sales_platform?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&connectTimeout=5000&socketTimeout=10000}
+    username: ${SALES_DB_USERNAME:sales}
+    password: ${SALES_DB_PASSWORD:sales123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+knife4j:
+  enable: ${KNIFE4J_ENABLE:true}
+  setting:
+    language: zh_cn
+
+springdoc:
+  api-docs:
+    enabled: ${SPRINGDOC_API_DOCS_ENABLED:true}
+  swagger-ui:
+    enabled: ${SPRINGDOC_SWAGGER_UI_ENABLED:true}
+
+org:
+  feishu:
+    mode: ${ORG_FEISHU_MODE:real}
+    endpoint: ${ORG_FEISHU_ENDPOINT:https://open.feishu.cn}
+    app-id: ${ORG_FEISHU_APP_ID:}
+    app-secret: ${ORG_FEISHU_APP_SECRET:}

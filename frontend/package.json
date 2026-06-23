@@ -1,0 +1,18 @@
+{
+  "name": "sales-frontend",
+  "private": true,
+  "workspaces": [
+    "sales-admin-web",
+    "sales-mobile",
+    "ai-ceo-mobile",
+    "sales-bigscreen",
+    "sales-desktop-client"
+  ],
+  "scripts": {
+    "dev:admin": "npm --workspace sales-admin-web run dev",
+    "dev:mobile": "npm --workspace sales-mobile run dev:h5",
+    "dev:ai-ceo": "npm --workspace ai-ceo-mobile run dev:h5",
+    "dev:bigscreen": "npm --workspace sales-bigscreen run dev",
+    "dev:h5": "cross-env UNI_CLI_CONTEXT=. UNI_INPUT_DIR=. vue-cli-service uni-serve --mode development"
+  }
+}

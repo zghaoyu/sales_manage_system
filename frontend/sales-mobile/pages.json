@@ -1,0 +1,256 @@
+{
+  "pages": [
+    {
+      "path": "pages/auth/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/workbench/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/targets/index",
+      "style": {
+        "navigationBarTitleText": "我的目标",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/targets/detail/index",
+      "style": {
+        "navigationBarTitleText": "目标详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/plans/index",
+      "style": {
+        "navigationBarTitleText": "工作计划",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/plans/detail/index",
+      "style": {
+        "navigationBarTitleText": "计划详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/plans/change/index",
+      "style": {
+        "navigationBarTitleText": "计划变更",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/results/index",
+      "style": {
+        "navigationBarTitleText": "工作结果",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/results/detail/index",
+      "style": {
+        "navigationBarTitleText": "结果详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/report/index",
+      "style": {
+        "navigationBarTitleText": "日报",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/weekly/index",
+      "style": {
+        "navigationBarTitleText": "周总结",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/evaluation/index",
+      "style": {
+        "navigationBarTitleText": "我的评价",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/score/index",
+      "style": {
+        "navigationBarTitleText": "我的评分",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/ranking/index",
+      "style": {
+        "navigationBarTitleText": "排行榜",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/sales-director/message/index",
+      "style": {
+        "navigationBarTitleText": "消息",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/workbench/index",
+      "style": {
+        "navigationBarTitleText": "办事处首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/team/index",
+      "style": {
+        "navigationBarTitleText": "团队成员",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/member-profile/index",
+      "style": {
+        "navigationBarTitleText": "成员画像",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/targets/index",
+      "style": {
+        "navigationBarTitleText": "团队目标",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/approvals/index",
+      "style": {
+        "navigationBarTitleText": "待审核",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/plan-detail/index",
+      "style": {
+        "navigationBarTitleText": "计划审核详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/result-detail/index",
+      "style": {
+        "navigationBarTitleText": "结果审核详情",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/evaluation/index",
+      "style": {
+        "navigationBarTitleText": "每日评价",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/score/index",
+      "style": {
+        "navigationBarTitleText": "周评分",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/ranking/index",
+      "style": {
+        "navigationBarTitleText": "排行榜",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/office-manager/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/division-director/h5/index",
+      "style": {
+        "navigationBarTitleText": "事业部总监",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/division-director/module/index",
+      "style": {
+        "navigationBarTitleText": "总监模块",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#667085",
+    "selectedColor": "#7B2CFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "height": "64px",
+    "fontSize": "11px",
+    "iconWidth": "24px",
+    "spacing": "4px",
+    "list": [
+      {
+        "pagePath": "pages/sales-director/workbench/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/home.svg",
+        "selectedIconPath": "static/tabbar/home-active.svg"
+      },
+      {
+        "pagePath": "pages/sales-director/plans/index",
+        "text": "计划",
+        "iconPath": "static/tabbar/plan.svg",
+        "selectedIconPath": "static/tabbar/plan-active.svg"
+      },
+      {
+        "pagePath": "pages/sales-director/report/index",
+        "text": "日报",
+        "iconPath": "static/tabbar/report.svg",
+        "selectedIconPath": "static/tabbar/report-active.svg"
+      },
+      {
+        "pagePath": "pages/sales-director/profile/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/profile.svg",
+        "selectedIconPath": "static/tabbar/profile-active.svg"
+      }
+    ],
+    "midButton": {
+      "width": "72px",
+      "height": "72px",
+      "iconWidth": "64px",
+      "iconPath": "static/tabbar/add.svg",
+      "text": "新增"
+    }
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "销售过程管理",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#FFFFFF"
+  }
+}

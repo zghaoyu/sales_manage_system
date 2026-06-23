@@ -1,0 +1,24 @@
+:root {
+  --xj-primary: #7b2cff;
+  --xj-primary-dark: #4b0fbf;
+  --xj-secondary: #4b3cff;
+  --xj-tech: #1677ff;
+  --xj-ai: #e04bff;
+  --xj-success: #00b578;
+  --xj-warning: #faad14;
+  --xj-danger: #ff4d4f;
+  --xj-page-bg: #f5f7fb;
+  --xj-content-bg: #ffffff;
+  --xj-menu-bg: #24116a;
+  --xj-border: #e8ecf3;
+  --xj-text-primary: #1f2430;
+  --xj-text-secondary: #626b7a;
+  --xj-radius: 16px;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--xj-primary);
+  --el-button-border-color: var(--xj-primary);
+  --el-button-hover-bg-color: var(--xj-secondary);
+  --el-button-hover-border-color: var(--xj-secondary);
+}

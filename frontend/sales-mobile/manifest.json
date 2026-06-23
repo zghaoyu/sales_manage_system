@@ -1,0 +1,23 @@
+{
+  "name": "仙津销售过程管理",
+  "appid": "__UNI__XJ_SPM_SALES",
+  "description": "销售主任与办事处经理移动端 H5",
+  "versionName": "0.1.0",
+  "versionCode": "100",
+  "transformPx": false,
+  "h5": {
+    "title": "销售过程管理",
+    "router": {
+      "mode": "hash"
+    },
+    "devServer": {
+      "port": 5181
+    }
+  },
+  "mp-weixin": {
+    "appid": "",
+    "setting": {
+      "urlCheck": false
+    }
+  }
+}

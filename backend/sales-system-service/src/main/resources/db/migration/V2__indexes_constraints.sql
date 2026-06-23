@@ -1,0 +1,25 @@
+-- =====================================================
+-- XJ-SPM Flyway migration V2
+-- Indexes and constraints baseline
+-- =====================================================
+--
+-- The V1.2 DDL source file already defines primary keys, unique keys,
+-- and query indexes inline with each CREATE TABLE statement. Keeping
+-- those definitions in V1 makes an empty-schema migration atomic and
+-- preserves the static validation result from sql/init.
+--
+-- This version is intentionally a no-op migration node:
+-- 1. Physical FOREIGN KEY constraints are not created. The project uses
+--    soft foreign keys for microservice boundaries and async integrations.
+-- 2. MySQL physical partitioning is not enabled in Sprint1. Archive jobs
+--    are represented by seed data in sys_job.
+-- 3. Additional Sprint1 indexes for points, audit remarks, and org-scope
+--    evaluation/score fields are introduced in V4 with the related DDL.
+--
+-- Source documents:
+-- - AGENTS/04-database-standard.md
+-- - sql/init/00_database_strategy_v1_2.md
+-- - sql/init/03_unique_constraints_v1_2.md
+-- - sql/init/05_partition_archive_strategy_v1_2.md
+
+SET NAMES utf8mb4;
